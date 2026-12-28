@@ -2,6 +2,9 @@
   "settings": {
     "site_name": "NEXORA",
     "default_lang": "en",
+    "gate_enabled": "1",
+    "gate_steps": "3",
+    "gate_seconds": "5",
     "announcement_en": "Upgraded catalog live — 26 verified legally free PC, PS5, PS4, PS3 & PS2 titles with official links.",
     "announcement_ar": "المكتبة المحدّثة متاحة الآن — 26 لعبة مجانية قانونياً لـ PC و PS5 و PS4 و PS3 و PS2 بروابط رسمية."
   },

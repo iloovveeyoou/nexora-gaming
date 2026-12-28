@@ -237,10 +237,48 @@ function renderNewsTable(items) {
 }
 
 function fillSettings(s) {
-  document.getElementById('setSiteName').value = s.site_name || 'NEXORA';
-  document.getElementById('setDefaultLang').value = s.default_lang || 'en';
-  document.getElementById('setAnnouncementEn').value = s.announcement_en || '';
-  document.getElementById('setAnnouncementAr').value = s.announcement_ar || '';
+  const map = {
+    setSiteName: ['site_name', 'NEXORA'],
+    setDefaultLang: ['default_lang', 'en'],
+    setTaglineEn: ['brand_tagline_en', ''],
+    setTaglineAr: ['brand_tagline_ar', ''],
+    setAnnouncementEn: ['announcement_en', ''],
+    setAnnouncementAr: ['announcement_ar', ''],
+    setHeroEyebrowEn: ['hero_eyebrow_en', ''],
+    setHeroEyebrowAr: ['hero_eyebrow_ar', ''],
+    setHeroTitleEn: ['hero_title_en', ''],
+    setHeroTitleAr: ['hero_title_ar', ''],
+    setHeroDescEn: ['hero_desc_en', ''],
+    setHeroDescAr: ['hero_desc_ar', ''],
+    setHeroCtaEn: ['hero_cta_en', ''],
+    setHeroCtaAr: ['hero_cta_ar', ''],
+    setFooterEn: ['footer_copy_en', ''],
+    setFooterAr: ['footer_copy_ar', ''],
+    setLegalEn: ['legal_note_en', ''],
+    setLegalAr: ['legal_note_ar', ''],
+    setGateEnabled: ['gate_enabled', '1'],
+    setGateSteps: ['gate_steps', '3'],
+    setGateSeconds: ['gate_seconds', '5'],
+    setAdsenseClient: ['adsense_client', ''],
+    setAdsenseTop: ['adsense_slot_top', ''],
+    setAdsenseGate: ['adsense_slot_gate', ''],
+    setAdTopLabel: ['ad_top_banner_label', ''],
+    setAdTopUrl: ['ad_top_banner_url', ''],
+    setAdTopImg: ['ad_top_banner_img', ''],
+    setAdGate1Title: ['ad_gate_1_title', ''],
+    setAdGate1Url: ['ad_gate_1_url', ''],
+    setAdGate1Img: ['ad_gate_1_img', ''],
+    setAdGate2Title: ['ad_gate_2_title', ''],
+    setAdGate2Url: ['ad_gate_2_url', ''],
+    setAdGate2Img: ['ad_gate_2_img', ''],
+    setAdGate3Title: ['ad_gate_3_title', ''],
+    setAdGate3Url: ['ad_gate_3_url', ''],
+    setAdGate3Img: ['ad_gate_3_img', '']
+  };
+  for (const [elId, [key, fallback]] of Object.entries(map)) {
+    const node = document.getElementById(elId);
+    if (node) node.value = s[key] ?? fallback;
+  }
 }
 
 function renderAuditTable(logs) {
@@ -318,6 +356,32 @@ function wireEvents() {
     document.getElementById('logoutBtn').hidden = true;
     document.getElementById('authShell').hidden = false;
     await initAuth();
+  });
+
+  document.getElementById('gameTitle').addEventListener('input', (e) => {
+    const idField = document.getElementById('gameId').value;
+    const slugField = document.getElementById('gameSlug');
+    if (!idField && !slugField.dataset.manual) {
+      slugField.value = e.target.value
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 80);
+    }
+  });
+  document.getElementById('gameSlug').addEventListener('input', (e) => {
+    e.target.dataset.manual = e.target.value.trim() ? '1' : '';
+  });
+
+  document.getElementById('adminGamesSearch').addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    if (!q) {
+      renderGamesTable(cachedGames);
+      return;
+    }
+    renderGamesTable(cachedGames.filter((g) =>
+      [g.title, g.title_ar, g.primary_platform, g.genre, g.developer].join(' ').toLowerCase().includes(q)
+    ));
   });
 
   document.getElementById('gameCancelEditBtn').addEventListener('click', resetGameForm);
@@ -414,17 +478,51 @@ function wireEvents() {
   document.getElementById('settingsForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     showMsg('dashError', '');
+    showMsg('dashOk', '');
+    const g = (id) => document.getElementById(id)?.value.trim() ?? '';
     try {
       await api('/api/admin/settings', {
         method: 'PUT',
         json: {
-          site_name: document.getElementById('setSiteName').value.trim(),
-          default_lang: document.getElementById('setDefaultLang').value,
-          announcement_en: document.getElementById('setAnnouncementEn').value.trim(),
-          announcement_ar: document.getElementById('setAnnouncementAr').value.trim()
+          site_name: g('setSiteName'),
+          default_lang: g('setDefaultLang'),
+          brand_tagline_en: g('setTaglineEn'),
+          brand_tagline_ar: g('setTaglineAr'),
+          announcement_en: g('setAnnouncementEn'),
+          announcement_ar: g('setAnnouncementAr'),
+          hero_eyebrow_en: g('setHeroEyebrowEn'),
+          hero_eyebrow_ar: g('setHeroEyebrowAr'),
+          hero_title_en: g('setHeroTitleEn'),
+          hero_title_ar: g('setHeroTitleAr'),
+          hero_desc_en: g('setHeroDescEn'),
+          hero_desc_ar: g('setHeroDescAr'),
+          hero_cta_en: g('setHeroCtaEn'),
+          hero_cta_ar: g('setHeroCtaAr'),
+          footer_copy_en: g('setFooterEn'),
+          footer_copy_ar: g('setFooterAr'),
+          legal_note_en: g('setLegalEn'),
+          legal_note_ar: g('setLegalAr'),
+          gate_enabled: g('setGateEnabled'),
+          gate_steps: g('setGateSteps'),
+          gate_seconds: g('setGateSeconds'),
+          adsense_client: g('setAdsenseClient'),
+          adsense_slot_top: g('setAdsenseTop'),
+          adsense_slot_gate: g('setAdsenseGate'),
+          ad_top_banner_label: g('setAdTopLabel'),
+          ad_top_banner_url: g('setAdTopUrl'),
+          ad_top_banner_img: g('setAdTopImg'),
+          ad_gate_1_title: g('setAdGate1Title'),
+          ad_gate_1_url: g('setAdGate1Url'),
+          ad_gate_1_img: g('setAdGate1Img'),
+          ad_gate_2_title: g('setAdGate2Title'),
+          ad_gate_2_url: g('setAdGate2Url'),
+          ad_gate_2_img: g('setAdGate2Img'),
+          ad_gate_3_title: g('setAdGate3Title'),
+          ad_gate_3_url: g('setAdGate3Url'),
+          ad_gate_3_img: g('setAdGate3Img')
         }
       });
-      showMsg('dashOk', 'Settings saved.');
+      showMsg('dashOk', 'All website & ad settings saved.');
       await refreshAll();
     } catch (err) {
       showMsg('dashError', err.message);

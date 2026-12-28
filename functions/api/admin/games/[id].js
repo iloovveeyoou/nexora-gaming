@@ -18,22 +18,30 @@ export async function onRequestPatch({ env, request, params }) {
   const raw = await readJsonBody(request);
   const g = validateGamePayload(raw);
 
-  const result = await env.DB
-    .prepare(
-      `UPDATE games SET
-        slug = ?, title = ?, title_ar = ?, primary_platform = ?, platforms_json = ?,
-        genre = ?, license_type = ?, developer = ?, release_year = ?, source_label = ?,
-        official_url = ?, cover_url = ?, summary = ?, summary_ar = ?,
-        featured = ?, published = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
-       WHERE id = ?`
-    )
-    .bind(
-      g.slug, g.title, g.title_ar, g.primary_platform, g.platforms_json,
-      g.genre, g.license_type, g.developer, g.release_year, g.source_label,
-      g.official_url, g.cover_url, g.summary, g.summary_ar,
-      g.featured, g.published, id
-    )
-    .run();
+  let result;
+  try {
+    result = await env.DB
+      .prepare(
+        `UPDATE games SET
+          slug = ?, title = ?, title_ar = ?, primary_platform = ?, platforms_json = ?,
+          genre = ?, license_type = ?, developer = ?, release_year = ?, source_label = ?,
+          official_url = ?, cover_url = ?, summary = ?, summary_ar = ?,
+          featured = ?, published = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+         WHERE id = ?`
+      )
+      .bind(
+        g.slug, g.title, g.title_ar, g.primary_platform, g.platforms_json,
+        g.genre, g.license_type, g.developer, g.release_year, g.source_label,
+        g.official_url, g.cover_url, g.summary, g.summary_ar,
+        g.featured, g.published, id
+      )
+      .run();
+  } catch (err) {
+    if (String(err?.message || '').includes('UNIQUE')) {
+      return errorJson('Another game already uses that slug.', 409);
+    }
+    throw err;
+  }
 
   if (!result.meta.changes) return errorJson('Game not found', 404);
   await logAudit(env.DB, session.email, 'GAME_UPDATE', `${id}:${g.slug}`, getClientIp(request));

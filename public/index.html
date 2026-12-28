@@ -30,8 +30,8 @@
       <a class="brand" href="#home" aria-label="NEXORA Home">
         <span class="brand-mark" aria-hidden="true">N</span>
         <span class="brand-text">
-          <span class="brand-name">NEX<span class="accent">ORA</span></span>
-          <small data-i18n="brand_tagline">GAMING BEYOND</small>
+          <span class="brand-name" id="headerSiteName">NEX<span class="accent">ORA</span></span>
+          <small id="headerTagline" data-i18n="brand_tagline">GAMING BEYOND</small>
         </span>
       </a>
 
@@ -84,19 +84,19 @@
         <div class="hero-copy">
           <div class="eyebrow">
             <span class="live-dot" aria-hidden="true"></span>
-            <span data-i18n="hero_eyebrow">VERIFIED FREE GAMES · OFFICIAL LINKS</span>
+            <span id="heroEyebrow" data-i18n="hero_eyebrow">VERIFIED FREE GAMES · OFFICIAL LINKS</span>
           </div>
-          <h1>
+          <h1 id="heroHeading">
             <span data-i18n="hero_title_1">PLAY</span>
             <span class="outline" data-i18n="hero_title_2">BEYOND</span>
             <span data-i18n="hero_title_3">LIMITS.</span>
           </h1>
-          <p class="hero-text" data-i18n="hero_desc">
+          <p class="hero-text" id="heroDesc" data-i18n="hero_desc">
             A fast, PSPKG-inspired directory of legally free PC, PS5, PS4, PS3, and PS2 games — official Free-to-Play stores, open-source releases, and verified homebrew ports.
           </p>
           <div class="hero-buttons">
             <a class="btn btn-primary" href="#catalogSection">
-              <span data-i18n="cta_browse">Browse catalog</span>
+              <span id="heroCtaText" data-i18n="cta_browse">Browse catalog</span>
               <span aria-hidden="true">↗</span>
             </a>
             <a class="btn btn-ghost" href="#platforms">
@@ -125,6 +125,8 @@
         </div>
       </div>
     </section>
+
+    <div class="ad-slot" id="topAdSlot" hidden></div>
 
     <section class="section catalog-section" id="catalogSection" aria-labelledby="catalogHeading">
       <div class="section-head">
@@ -216,7 +218,7 @@
         <button class="btn btn-primary" id="emptyResetBtn" type="button" data-i18n="btn_reset">Reset</button>
       </div>
 
-      <p class="legal-note" data-i18n="legal_note">
+      <p class="legal-note" id="legalNoteText" data-i18n="legal_note">
         Legal notice: NEXORA indexes only legally free games (official Free-to-Play store pages, open-source software, and verified homebrew/freeware repositories). No pirated ROMs, PKGs, or cracked files are hosted or linked.
       </p>
     </section>
@@ -263,8 +265,8 @@
         </span>
       </a>
       <p class="footer-copy">
-        <span data-i18n="footer_copy">Built for legal free gaming across PC &amp; PlayStation.</span>
-        <span>© 2026 NEXORA</span>
+        <span id="footerCopyText" data-i18n="footer_copy">Built for legal free gaming across PC &amp; PlayStation.</span>
+        <span>© 2026 <span id="footerSiteName">NEXORA</span></span>
       </p>
       <div class="footer-links">
         <a href="#catalogSection" data-i18n="nav_catalog">Catalog</a>

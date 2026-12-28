@@ -85,7 +85,9 @@ const I18N = {
     saved_added: 'Added to Saved list.',
     saved_removed: 'Removed from Saved list.',
     read_more: 'Official link ↗',
-    lang_switch: 'العربية'
+    lang_switch: 'العربية',
+    news_empty: 'No news updates published yet.',
+    sponsored: 'Sponsored Ad'
   },
   ar: {
     skip_to_games: 'انتقل إلى الألعاب',
@@ -152,7 +154,9 @@ const I18N = {
     saved_added: 'تمت الإضافة إلى المحفوظات.',
     saved_removed: 'تمت الإزالة من المحفوظات.',
     read_more: 'الرابط الرسمي ↗',
-    lang_switch: 'EN'
+    lang_switch: 'EN',
+    news_empty: 'لا توجد أخبار منشورة حالياً.',
+    sponsored: 'إعلان ممول'
   }
 };
 
@@ -345,10 +349,101 @@ function applyLanguage() {
   });
 
   renderAnnouncement();
+  applySiteSettings();
+  renderTopAd();
   renderCategories();
   renderPlatformCards();
   renderNews();
   renderGames();
+}
+
+function applySiteSettings() {
+  const s = state.settings || {};
+  const isAr = state.lang === 'ar';
+  if (s.site_name) {
+    document.title = `${s.site_name} — PC & PlayStation Free Games`;
+    const hName = document.getElementById('headerSiteName');
+    const fName = document.getElementById('footerSiteName');
+    if (hName) hName.textContent = s.site_name;
+    if (fName) fName.textContent = s.site_name;
+  }
+  const tag = isAr ? s.brand_tagline_ar : s.brand_tagline_en;
+  if (tag) document.getElementById('headerTagline').textContent = tag;
+
+  const eye = isAr ? s.hero_eyebrow_ar : s.hero_eyebrow_en;
+  if (eye) document.getElementById('heroEyebrow').textContent = eye;
+
+  const hTitle = isAr ? s.hero_title_ar : s.hero_title_en;
+  if (hTitle) document.getElementById('heroHeading').textContent = hTitle;
+
+  const hDesc = isAr ? s.hero_desc_ar : s.hero_desc_en;
+  if (hDesc) document.getElementById('heroDesc').textContent = hDesc;
+
+  const hCta = isAr ? s.hero_cta_ar : s.hero_cta_en;
+  if (hCta) document.getElementById('heroCtaText').textContent = hCta;
+
+  const foot = isAr ? s.footer_copy_ar : s.footer_copy_en;
+  if (foot) document.getElementById('footerCopyText').textContent = foot;
+
+  const legal = isAr ? s.legal_note_ar : s.legal_note_en;
+  if (legal) document.getElementById('legalNoteText').textContent = legal;
+}
+
+function renderTopAd() {
+  const slot = document.getElementById('topAdSlot');
+  if (!slot) return;
+  const s = state.settings || {};
+  const img = safeUrl(s.ad_top_banner_img || '');
+  const href = safeUrl(s.ad_top_banner_url || '');
+  const label = (s.ad_top_banner_label || '').trim();
+  const adsenseClient = (s.adsense_client || '').trim();
+  const adsenseSlot = (s.adsense_slot_top || '').trim();
+
+  slot.replaceChildren();
+  if (img && href) {
+    slot.append(
+      el('a', { href, target: '_blank', rel: 'noopener noreferrer sponsored', className: 'ad-card ad-card-banner' },
+        el('span', { className: 'ad-label', text: label || t('sponsored') }),
+        el('img', { src: img, alt: label || 'Advertisement', loading: 'lazy' })
+      )
+    );
+    slot.hidden = false;
+    return;
+  }
+  if (href && label) {
+    slot.append(
+      el('a', { href, target: '_blank', rel: 'noopener noreferrer sponsored', className: 'ad-card' },
+        el('span', { className: 'ad-label', text: t('sponsored') }),
+        el('strong', { text: label }),
+        el('span', { text: '↗' })
+      )
+    );
+    slot.hidden = false;
+    return;
+  }
+  if (/^ca-pub-\d{10,20}$/.test(adsenseClient) && /^\d{6,16}$/.test(adsenseSlot)) {
+    slot.append(el('div', { className: 'ad-card' },
+      el('ins', {
+        className: 'adsbygoogle',
+        'data-ad-client': adsenseClient,
+        'data-ad-slot': adsenseSlot,
+        'data-ad-format': 'auto',
+        'data-full-width-responsive': 'true'
+      })
+    ));
+    slot.hidden = false;
+    if (!document.querySelector('script[data-adsense]')) {
+      const sc = document.createElement('script');
+      sc.async = true;
+      sc.dataset.adsense = '1';
+      sc.crossOrigin = 'anonymous';
+      sc.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adsenseClient)}`;
+      document.head.append(sc);
+    }
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch {}
+    return;
+  }
+  slot.hidden = true;
 }
 
 function renderAnnouncement() {
@@ -403,6 +498,10 @@ function renderPlatformCards() {
 function renderNews() {
   const container = document.getElementById('newsContainer');
   container.replaceChildren();
+  if (!state.news.length) {
+    container.append(el('div', { className: 'news-card' }, el('p', { text: t('news_empty') })));
+    return;
+  }
   for (const item of state.news) {
     const headline = state.lang === 'ar' && item.title_ar ? item.title_ar : item.title_en;
     const body = state.lang === 'ar' && item.body_ar ? item.body_ar : item.body_en;
@@ -482,7 +581,16 @@ function openModal(game) {
   const official = safeUrl(game.official_url);
   const linkEl = document.getElementById('modalOfficialLink');
   if (official) {
-    linkEl.href = official;
+    const gateOn = state.settings?.gate_enabled !== '0';
+    if (gateOn) {
+      linkEl.href = `/download.html?game=${encodeURIComponent(game.slug)}&step=1`;
+      linkEl.removeAttribute('target');
+      linkEl.removeAttribute('rel');
+    } else {
+      linkEl.href = official;
+      linkEl.target = '_blank';
+      linkEl.rel = 'noopener noreferrer';
+    }
     linkEl.hidden = false;
     document.getElementById('modalOfficialLabel').textContent = `${t('btn_open_official')} (${game.source_label || 'Official'})`;
   } else {
@@ -611,6 +719,11 @@ async function loadData() {
 
   document.getElementById('metricTotal').textContent = String(state.games.length);
   document.getElementById('metricMode').textContent = state.sourceMode;
+  try {
+    if (!localStorage.getItem(STORAGE_LANG) && (state.settings.default_lang === 'ar' || state.settings.default_lang === 'en')) {
+      state.lang = state.settings.default_lang;
+    }
+  } catch {}
   applyLanguage();
 
   // Deep link support (?game=slug or ?platform=ps5)

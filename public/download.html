@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07060d">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Download Verification — NEXORA</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-text">
+          <span class="brand-name" id="gateBrandName">NEX<span class="accent">ORA</span></span>
+          <small id="gateTagline">GAMING BEYOND</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="action-btn lang-btn" id="gateLangBtn" type="button">العربية</button>
+        <a class="action-btn" href="/" id="gateBackHome">← Catalog</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="gate-main">
+    <div class="gate-card">
+      <div class="gate-steps" id="gateSteps"></div>
+      <div class="eyebrow" id="gateStepLabel">STEP 1 OF 3</div>
+      <h1 id="gateTitle">Preparing your link...</h1>
+      <p class="hero-text" id="gateSubtitle"></p>
+
+      <div class="ad-slot" id="gateAdSlot" hidden></div>
+
+      <div class="gate-timer" id="gateTimer" aria-live="polite">5</div>
+      <p class="card-meta" id="gateWaitHint"></p>
+
+      <div class="gate-actions">
+        <a class="btn btn-primary" id="gateNextBtn" href="#" aria-disabled="true">Please wait...</a>
+        <a class="btn btn-ghost" href="/" id="gateCancelBtn">Cancel</a>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/assets/download.js"></script>
+</body>
+</html>

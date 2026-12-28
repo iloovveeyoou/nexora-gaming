@@ -172,6 +172,7 @@
 
         <div class="panel-card">
           <h2>All Games</h2>
+          <input id="adminGamesSearch" class="admin-search" type="search" placeholder="Filter games by title, platform, or genre...">
           <div class="table-wrap">
             <table>
               <thead>
@@ -271,7 +272,7 @@
       <!-- Settings Tab -->
       <section class="tab-panel" id="panel-settings">
         <div class="panel-card">
-          <h2>Website Settings</h2>
+          <h2>Full Website Customization &amp; Ads</h2>
           <form id="settingsForm" class="form-grid">
             <div>
               <label for="setSiteName">Site Name</label>
@@ -284,6 +285,15 @@
                 <option value="ar">Arabic (RTL)</option>
               </select>
             </div>
+            <div>
+              <label for="setTaglineEn">Brand Tagline (EN)</label>
+              <input id="setTaglineEn" maxlength="60" placeholder="GAMING BEYOND">
+            </div>
+            <div>
+              <label for="setTaglineAr">Brand Tagline (AR)</label>
+              <input id="setTaglineAr" dir="rtl" maxlength="60" placeholder="عالم الألعاب المتكامل">
+            </div>
+
             <div class="span-2">
               <label for="setAnnouncementEn">Announcement Banner (EN — empty hides banner)</label>
               <input id="setAnnouncementEn" maxlength="180">
@@ -292,8 +302,140 @@
               <label for="setAnnouncementAr">Announcement Banner (AR)</label>
               <input id="setAnnouncementAr" dir="rtl" maxlength="180">
             </div>
+
+            <div>
+              <label for="setHeroEyebrowEn">Hero Eyebrow (EN)</label>
+              <input id="setHeroEyebrowEn" maxlength="90">
+            </div>
+            <div>
+              <label for="setHeroEyebrowAr">Hero Eyebrow (AR)</label>
+              <input id="setHeroEyebrowAr" dir="rtl" maxlength="90">
+            </div>
+            <div>
+              <label for="setHeroTitleEn">Hero Title (EN)</label>
+              <input id="setHeroTitleEn" maxlength="90">
+            </div>
+            <div>
+              <label for="setHeroTitleAr">Hero Title (AR)</label>
+              <input id="setHeroTitleAr" dir="rtl" maxlength="90">
+            </div>
+            <div class="span-2">
+              <label for="setHeroDescEn">Hero Description (EN)</label>
+              <textarea id="setHeroDescEn" rows="2" maxlength="300"></textarea>
+            </div>
+            <div class="span-2">
+              <label for="setHeroDescAr">Hero Description (AR)</label>
+              <textarea id="setHeroDescAr" rows="2" dir="rtl" maxlength="300"></textarea>
+            </div>
+            <div>
+              <label for="setHeroCtaEn">Hero Button Text (EN)</label>
+              <input id="setHeroCtaEn" maxlength="50">
+            </div>
+            <div>
+              <label for="setHeroCtaAr">Hero Button Text (AR)</label>
+              <input id="setHeroCtaAr" dir="rtl" maxlength="50">
+            </div>
+            <div>
+              <label for="setFooterEn">Footer Text (EN)</label>
+              <input id="setFooterEn" maxlength="160">
+            </div>
+            <div>
+              <label for="setFooterAr">Footer Text (AR)</label>
+              <input id="setFooterAr" dir="rtl" maxlength="160">
+            </div>
+            <div class="span-2">
+              <label for="setLegalEn">Legal Notice (EN)</label>
+              <textarea id="setLegalEn" rows="2" maxlength="350"></textarea>
+            </div>
+            <div class="span-2">
+              <label for="setLegalAr">Legal Notice (AR)</label>
+              <textarea id="setLegalAr" rows="2" dir="rtl" maxlength="350"></textarea>
+            </div>
+
+            <div class="span-2"><h2>Download Wait Gate (3-Page Ad Funnel)</h2></div>
+            <div>
+              <label for="setGateEnabled">Enable Wait Pages Before Download</label>
+              <select id="setGateEnabled">
+                <option value="1">Enabled (3 pages × 5s)</option>
+                <option value="0">Disabled (Direct link)</option>
+              </select>
+            </div>
+            <div>
+              <label for="setGateSteps">Number of Wait Pages (1–5)</label>
+              <input id="setGateSteps" type="number" min="1" max="5" value="3">
+            </div>
+            <div>
+              <label for="setGateSeconds">Countdown Seconds per Page (1–30)</label>
+              <input id="setGateSeconds" type="number" min="1" max="30" value="5">
+            </div>
+            <div>
+              <label for="setAdsenseClient">Google AdSense Publisher ID (optional)</label>
+              <input id="setAdsenseClient" placeholder="ca-pub-0000000000000000" maxlength="40">
+            </div>
+            <div>
+              <label for="setAdsenseTop">AdSense Slot ID (Home Top)</label>
+              <input id="setAdsenseTop" placeholder="1234567890" maxlength="20">
+            </div>
+            <div>
+              <label for="setAdsenseGate">AdSense Slot ID (Wait Pages)</label>
+              <input id="setAdsenseGate" placeholder="1234567890" maxlength="20">
+            </div>
+
+            <div class="span-2"><h2>Direct Sponsor / Custom Ad Banners (HTTPS)</h2></div>
+            <div>
+              <label for="setAdTopLabel">Home Top Ad Title</label>
+              <input id="setAdTopLabel" maxlength="100">
+            </div>
+            <div>
+              <label for="setAdTopUrl">Home Top Ad Link (https://)</label>
+              <input id="setAdTopUrl" type="url" maxlength="300">
+            </div>
+            <div class="span-2">
+              <label for="setAdTopImg">Home Top Ad Banner Image (https://, optional)</label>
+              <input id="setAdTopImg" type="url" maxlength="300">
+            </div>
+
+            <div>
+              <label for="setAdGate1Title">Wait Page 1 Ad Title</label>
+              <input id="setAdGate1Title" maxlength="100">
+            </div>
+            <div>
+              <label for="setAdGate1Url">Wait Page 1 Ad Link (https://)</label>
+              <input id="setAdGate1Url" type="url" maxlength="300">
+            </div>
+            <div class="span-2">
+              <label for="setAdGate1Img">Wait Page 1 Ad Image (https://, optional)</label>
+              <input id="setAdGate1Img" type="url" maxlength="300">
+            </div>
+
+            <div>
+              <label for="setAdGate2Title">Wait Page 2 Ad Title</label>
+              <input id="setAdGate2Title" maxlength="100">
+            </div>
+            <div>
+              <label for="setAdGate2Url">Wait Page 2 Ad Link (https://)</label>
+              <input id="setAdGate2Url" type="url" maxlength="300">
+            </div>
+            <div class="span-2">
+              <label for="setAdGate2Img">Wait Page 2 Ad Image (https://, optional)</label>
+              <input id="setAdGate2Img" type="url" maxlength="300">
+            </div>
+
+            <div>
+              <label for="setAdGate3Title">Wait Page 3 Ad Title</label>
+              <input id="setAdGate3Title" maxlength="100">
+            </div>
+            <div>
+              <label for="setAdGate3Url">Wait Page 3 Ad Link (https://)</label>
+              <input id="setAdGate3Url" type="url" maxlength="300">
+            </div>
+            <div class="span-2">
+              <label for="setAdGate3Img">Wait Page 3 Ad Image (https://, optional)</label>
+              <input id="setAdGate3Img" type="url" maxlength="300">
+            </div>
+
             <div class="form-actions span-2">
-              <button class="btn btn-primary" type="submit">Save Settings</button>
+              <button class="btn btn-primary" type="submit">Save All Settings</button>
             </div>
           </form>
         </div>
