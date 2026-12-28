@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07060d">
+  <meta name="robots" content="noindex, nofollow">
+  <title>NEXORA — Admin Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body>
+  <header class="admin-topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">N</span>
+      <span>NEX<span class="accent">ORA</span> <small>ADMIN</small></span>
+    </a>
+    <div class="topbar-right">
+      <a class="btn btn-ghost btn-sm" href="/">← Public Site</a>
+      <button class="btn btn-danger btn-sm" id="logoutBtn" type="button" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <section class="auth-shell" id="authShell">
+      <div class="auth-card">
+        <div class="auth-eyebrow">SERVER-AUTHENTICATED ACCESS</div>
+        <h1 id="authHeading">Administrator Sign In</h1>
+        <p class="auth-sub" id="authSub">
+          Protected by server-side sessions, PBKDF2-SHA256 hashing, CSRF tokens, and D1 rate limiting.
+        </p>
+
+        <div class="alert alert-error" id="authError" hidden></div>
+        <div class="alert alert-warn" id="apiUnavailable" hidden>
+          <strong>Backend API offline.</strong> This dashboard requires Cloudflare Pages Functions + D1 and intentionally refuses frontend-only authentication. Deploy to Cloudflare Pages with D1 bound as <code>DB</code> to enable admin access.
+        </div>
+
+        <form id="loginForm" hidden>
+          <label for="loginEmail">Admin Email</label>
+          <input id="loginEmail" name="email" type="email" autocomplete="username" required maxlength="160">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" required minlength="12" maxlength="128">
+          <button class="btn btn-primary btn-block" type="submit" id="loginSubmit">Sign in securely</button>
+        </form>
+
+        <form id="setupForm" hidden>
+          <p class="setup-hint">
+            No administrator exists yet. Enter the one-time <code>SETUP_TOKEN</code> configured in your Cloudflare Pages environment secrets to create the initial admin account.
+          </p>
+          <label for="setupToken">One-time Setup Token</label>
+          <input id="setupToken" name="setupToken" type="password" autocomplete="off" required minlength="16" maxlength="256">
+          <label for="setupEmail">Admin Email</label>
+          <input id="setupEmail" name="email" type="email" autocomplete="username" required maxlength="160">
+          <label for="setupPassword">Strong Password (min 12 chars)</label>
+          <input id="setupPassword" name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128">
+          <button class="btn btn-primary btn-block" type="submit" id="setupSubmit">Create Admin Account</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="dashboard" id="dashboard" hidden>
+      <div class="dash-header">
+        <div>
+          <h1>Platform Control Center</h1>
+          <p id="signedInMeta"></p>
+        </div>
+        <div class="dash-stats">
+          <div class="stat"><strong id="statGames">0</strong><span>Games</span></div>
+          <div class="stat"><strong id="statCats">0</strong><span>Categories</span></div>
+          <div class="stat"><strong id="statNews">0</strong><span>News</span></div>
+        </div>
+      </div>
+
+      <nav class="dash-tabs" role="tablist" aria-label="Admin sections">
+        <button class="tab active" type="button" data-tab="games">Games</button>
+        <button class="tab" type="button" data-tab="categories">Categories</button>
+        <button class="tab" type="button" data-tab="news">News</button>
+        <button class="tab" type="button" data-tab="settings">Settings</button>
+        <button class="tab" type="button" data-tab="media">Media (R2)</button>
+        <button class="tab" type="button" data-tab="audit">Audit Log</button>
+      </nav>
+
+      <div class="alert alert-error" id="dashError" hidden></div>
+      <div class="alert alert-ok" id="dashOk" hidden></div>
+
+      <!-- Games Tab -->
+      <section class="tab-panel active" id="panel-games">
+        <div class="panel-card">
+          <h2 id="gameFormTitle">Add New Game</h2>
+          <form id="gameForm" class="form-grid">
+            <input type="hidden" id="gameId">
+            <div>
+              <label for="gameTitle">Title (EN) *</label>
+              <input id="gameTitle" required maxlength="100">
+            </div>
+            <div>
+              <label for="gameTitleAr">Title (AR)</label>
+              <input id="gameTitleAr" dir="rtl" maxlength="100">
+            </div>
+            <div>
+              <label for="gameSlug">Slug *</label>
+              <input id="gameSlug" required pattern="[a-z0-9-]+" placeholder="counter-strike-2" maxlength="80">
+            </div>
+            <div>
+              <label for="gamePlatform">Primary Platform *</label>
+              <select id="gamePlatform" required>
+                <option value="pc">PC</option>
+                <option value="ps5">PS5</option>
+                <option value="ps4">PS4</option>
+                <option value="ps3">PS3</option>
+                <option value="ps2">PS2</option>
+              </select>
+            </div>
+            <div>
+              <label for="gamePlatforms">All Supported Platforms (comma-separated)</label>
+              <input id="gamePlatforms" placeholder="pc,ps4,ps5" maxlength="60">
+            </div>
+            <div>
+              <label for="gameGenre">Genre Slug *</label>
+              <input id="gameGenre" required maxlength="40" placeholder="shooter">
+            </div>
+            <div>
+              <label for="gameLicense">License Type *</label>
+              <select id="gameLicense" required>
+                <option value="free-to-play">Free-to-Play</option>
+                <option value="open-source">Open Source</option>
+                <option value="freeware">Freeware</option>
+                <option value="included-free">Included Free</option>
+              </select>
+            </div>
+            <div>
+              <label for="gameDeveloper">Developer / Publisher *</label>
+              <input id="gameDeveloper" required maxlength="80">
+            </div>
+            <div>
+              <label for="gameYear">Release Year</label>
+              <input id="gameYear" type="number" min="1990" max="2035">
+            </div>
+            <div>
+              <label for="gameSourceLabel">Source Label *</label>
+              <input id="gameSourceLabel" required maxlength="60" placeholder="PlayStation Store">
+            </div>
+            <div class="span-2">
+              <label for="gameUrl">Official HTTPS URL *</label>
+              <input id="gameUrl" type="url" required placeholder="https://store.playstation.com/..." maxlength="300">
+            </div>
+            <div class="span-2">
+              <label for="gameCoverUrl">Cover Image HTTPS URL (optional — leave blank for vector cover)</label>
+              <input id="gameCoverUrl" type="url" placeholder="https://..." maxlength="300">
+            </div>
+            <div class="span-2">
+              <label for="gameSummary">Summary (EN) *</label>
+              <textarea id="gameSummary" rows="2" required maxlength="400"></textarea>
+            </div>
+            <div class="span-2">
+              <label for="gameSummaryAr">Summary (AR)</label>
+              <textarea id="gameSummaryAr" rows="2" dir="rtl" maxlength="400"></textarea>
+            </div>
+            <div class="checkbox-row span-2">
+              <label><input type="checkbox" id="gameFeatured"> Featured</label>
+              <label><input type="checkbox" id="gamePublished" checked> Published</label>
+            </div>
+            <div class="form-actions span-2">
+              <button class="btn btn-primary" type="submit" id="gameSaveBtn">Save Game</button>
+              <button class="btn btn-ghost" type="button" id="gameCancelEditBtn" hidden>Cancel Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h2>All Games</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Platform</th>
+                  <th>Genre</th>
+                  <th>License</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="gamesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories Tab -->
+      <section class="tab-panel" id="panel-categories">
+        <div class="panel-card">
+          <h2>Add Category / Genre</h2>
+          <form id="categoryForm" class="form-grid">
+            <div>
+              <label for="catSlug">Slug *</label>
+              <input id="catSlug" required pattern="[a-z0-9-]+" maxlength="40" placeholder="racing">
+            </div>
+            <div>
+              <label for="catNameEn">Name (EN) *</label>
+              <input id="catNameEn" required maxlength="50" placeholder="Racing">
+            </div>
+            <div>
+              <label for="catNameAr">Name (AR) *</label>
+              <input id="catNameAr" dir="rtl" required maxlength="50" placeholder="سباقات">
+            </div>
+            <div class="form-actions align-end">
+              <button class="btn btn-primary" type="submit">Add Category</button>
+            </div>
+          </form>
+        </div>
+        <div class="panel-card">
+          <h2>Existing Categories</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Slug</th><th>English</th><th>Arabic</th><th>Action</th></tr></thead>
+              <tbody id="categoriesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- News Tab -->
+      <section class="tab-panel" id="panel-news">
+        <div class="panel-card">
+          <h2>Publish Update / News Item</h2>
+          <form id="newsForm" class="form-grid">
+            <div>
+              <label for="newsTitleEn">Headline (EN) *</label>
+              <input id="newsTitleEn" required maxlength="140">
+            </div>
+            <div>
+              <label for="newsTitleAr">Headline (AR)</label>
+              <input id="newsTitleAr" dir="rtl" maxlength="140">
+            </div>
+            <div>
+              <label for="newsTag">Tag</label>
+              <input id="newsTag" maxlength="30" placeholder="UPDATE">
+            </div>
+            <div>
+              <label for="newsUrl">Official URL (optional)</label>
+              <input id="newsUrl" type="url" maxlength="300" placeholder="https://...">
+            </div>
+            <div class="span-2">
+              <label for="newsBodyEn">Body (EN) *</label>
+              <textarea id="newsBodyEn" rows="2" required maxlength="500"></textarea>
+            </div>
+            <div class="span-2">
+              <label for="newsBodyAr">Body (AR)</label>
+              <textarea id="newsBodyAr" rows="2" dir="rtl" maxlength="500"></textarea>
+            </div>
+            <div class="form-actions span-2">
+              <button class="btn btn-primary" type="submit">Publish News</button>
+            </div>
+          </form>
+        </div>
+        <div class="panel-card">
+          <h2>Published News</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Headline</th><th>Tag</th><th>Date</th><th>Action</th></tr></thead>
+              <tbody id="newsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Tab -->
+      <section class="tab-panel" id="panel-settings">
+        <div class="panel-card">
+          <h2>Website Settings</h2>
+          <form id="settingsForm" class="form-grid">
+            <div>
+              <label for="setSiteName">Site Name</label>
+              <input id="setSiteName" maxlength="60">
+            </div>
+            <div>
+              <label for="setDefaultLang">Default Language</label>
+              <select id="setDefaultLang">
+                <option value="en">English (LTR)</option>
+                <option value="ar">Arabic (RTL)</option>
+              </select>
+            </div>
+            <div class="span-2">
+              <label for="setAnnouncementEn">Announcement Banner (EN — empty hides banner)</label>
+              <input id="setAnnouncementEn" maxlength="180">
+            </div>
+            <div class="span-2">
+              <label for="setAnnouncementAr">Announcement Banner (AR)</label>
+              <input id="setAnnouncementAr" dir="rtl" maxlength="180">
+            </div>
+            <div class="form-actions span-2">
+              <button class="btn btn-primary" type="submit">Save Settings</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Media Tab -->
+      <section class="tab-panel" id="panel-media">
+        <div class="panel-card">
+          <h2>Upload Cover Art to Cloudflare R2</h2>
+          <p class="muted">Requires the R2 bucket bound as <code>MEDIA_BUCKET</code>. Allowed: PNG, JPEG, WebP up to 4 MB.</p>
+          <form id="uploadForm" class="form-grid">
+            <div class="span-2">
+              <label for="mediaFile">Select Image</label>
+              <input id="mediaFile" type="file" accept="image/png,image/jpeg,image/webp" required>
+            </div>
+            <div class="form-actions span-2">
+              <button class="btn btn-primary" type="submit">Upload to R2</button>
+            </div>
+          </form>
+          <div class="upload-result" id="uploadResult" hidden></div>
+        </div>
+      </section>
+
+      <!-- Audit Tab -->
+      <section class="tab-panel" id="panel-audit">
+        <div class="panel-card">
+          <h2>Recent Admin Audit Logs</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Target</th></tr></thead>
+              <tbody id="auditTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="/assets/admin.js"></script>
+</body>
+</html>

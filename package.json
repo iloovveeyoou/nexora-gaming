@@ -1,0 +1,12 @@
+{
+  "name": "nexora-gaming",
+  "version": "2.0.0",
+  "private": true,
+  "description": "NEXORA — Secure, PSPKG-inspired legal free games catalog for PC, PS5, PS4, PS3, and PS2 on Cloudflare Pages.",
+  "scripts": {
+    "dev": "wrangler pages dev .",
+    "deploy": "wrangler pages deploy . --project-name=nexora-gaming",
+    "db:migrate:local": "wrangler d1 migrations apply nexora-gaming-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply nexora-gaming-db --remote"
+  }
+}

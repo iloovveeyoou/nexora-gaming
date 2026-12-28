@@ -1,0 +1,23 @@
+/*
+  Strict security headers + edge caching rules for Cloudflare Pages.
+  Verified compatible with NEXORA's zero-inline-script architecture.
+*/
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://shared.cloudflare.steamstatic.com https://cdn.akamai.steamstatic.com https://image.api.playstation.com; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests
+
+/assets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/data/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=600
+
+/admin.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
