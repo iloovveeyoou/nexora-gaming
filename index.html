@@ -1,23 +1,305 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090812"><meta name="description" content="NEXORA — discover PC and PlayStation games, news, reviews and releases.">
-<title>NEXORA — Gaming Beyond</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07060d">
+  <meta name="description" content="NEXORA — Discover verified free-to-play, open-source, and legal homebrew games for PC, PS5, PS4, PS3, and PS2 with official store and repository links.">
+  <meta property="og:title" content="NEXORA — Free Gaming Catalog for PC & PlayStation">
+  <meta property="og:description" content="Curated catalog of legally free PC, PS5, PS4, PS3, and PS2 games with fast search, filters, and official links.">
+  <meta property="og:type" content="website">
+  <title>NEXORA — PC &amp; PlayStation Free Games</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body>
-<div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-<header class="topbar"><a class="brand" href="#home"><span class="brand-mark">N</span><span>NEX<span class="accent">ORA</span><small>GAMING BEYOND</small></span></a><nav id="nav"><a class="active" href="#home">Home</a><a href="#discover">Discover</a><a href="#platforms">Platforms</a><a href="#news">News</a></nav><div class="header-actions"><button class="icon-btn" aria-label="Search" id="searchToggle">⌕</button><a class="top-cta" href="#discover">Explore games <span>↗</span></a><button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button></div></header>
-<main id="home">
-<section class="hero"><div class="hero-copy"><div class="eyebrow"><i></i> THE NEXT LEVEL STARTS HERE</div><h1>GAMING<br><span>BEYOND</span><br>LIMITS.</h1><p class="hero-text">Your universe for PC and PlayStation. Discover the games worth playing, explore what's next, and stay ahead of the game.</p><div class="hero-buttons"><a class="primary-btn" href="#discover">Explore games <b>↗</b></a><a class="secondary-btn" href="#news"><span class="play">▶</span> Latest updates</a></div><div class="hero-stats"><div><strong>PC <span>+</span></strong><small>DISCOVER</small></div><div><strong>PS <span>5</span></strong><small>EXPLORE</small></div><div><strong>∞</strong><small>PLAY YOUR WAY</small></div></div></div><div class="hero-art"><div class="hero-ring ring-a"></div><div class="hero-ring ring-b"></div><div class="hero-glow"></div><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1100&q=85" alt="Neon-lit gaming setup"><div class="floating-tag tag-top"><span class="live-dot"></span> YOUR GAMEVERSE</div><div class="floating-card"><small>FEATURED EXPERIENCE</small><strong>Find your<br>next adventure.</strong><span>DISCOVER MORE　↗</span></div></div></section>
-<section class="ticker"><div> <span>✦</span> PC GAMING <span>✦</span> PLAYSTATION <span>✦</span> GAME REVIEWS <span>✦</span> RELEASE RADAR <span>✦</span> COMMUNITY <span>✦</span> PC GAMING <span>✦</span> PLAYSTATION</div></section>
-<section class="section" id="discover"><div class="section-head"><div><div class="eyebrow">CURATED FOR PLAYERS</div><h2>DISCOVER <span>YOUR NEXT</span><br>OBSESSION.</h2></div><a class="text-link" href="#catalog">View all games ↗</a></div><div class="filters" id="filters"><button class="filter active" data-filter="all">All games</button><button class="filter" data-filter="pc">PC</button><button class="filter" data-filter="playstation">PlayStation</button><button class="filter" data-filter="action">Action</button><button class="filter" data-filter="adventure">Adventure</button></div><div class="game-grid" id="catalog">
-<article class="game-card" data-platform="pc" data-genre="action"><div class="game-image"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" alt="Gaming arena"><span class="platform-pill">PC</span><button class="save" aria-label="Save game">♡</button></div><div class="game-info"><div><h3>Cyber Arena</h3><p>Action · Competitive</p></div><span class="rating">✦ 9.2</span></div></article>
-<article class="game-card" data-platform="playstation" data-genre="adventure"><div class="game-image"><img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80" alt="Colorful gaming scene"><span class="platform-pill">PS5</span><button class="save" aria-label="Save game">♡</button></div><div class="game-info"><div><h3>Mythic Realms</h3><p>Adventure · Fantasy</p></div><span class="rating">✦ 9.5</span></div></article>
-<article class="game-card" data-platform="pc" data-genre="adventure"><div class="game-image"><img src="https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=800&q=80" alt="Futuristic digital world"><span class="platform-pill">PC</span><button class="save" aria-label="Save game">♡</button></div><div class="game-info"><div><h3>Neon Frontier</h3><p>Sci-fi · Exploration</p></div><span class="rating">✦ 8.9</span></div></article>
-<article class="game-card" data-platform="playstation" data-genre="action"><div class="game-image"><img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=800&q=80" alt="Controller and gaming screen"><span class="platform-pill">PS5</span><button class="save" aria-label="Save game">♡</button></div><div class="game-info"><div><h3>Shadow Protocol</h3><p>Action · Stealth</p></div><span class="rating">✦ 9.1</span></div></article>
-</div><p class="note">Featured titles are illustrative demo entries. Game availability, platform support and ratings should be verified before publication.</p></section>
-<section class="platform-section" id="platforms"><div class="platform-copy"><div class="eyebrow">ONE DESTINATION. EVERY PLAYER.</div><h2>WHAT'S YOUR<br><span>PLAYGROUND?</span></h2><p>From custom-built battlestations to the comfort of your console, find the games and updates that fit your platform.</p></div><div class="platform-cards"><a href="#catalog" class="platform-card pc-card"><div class="platform-symbol">▣</div><div><small>POWER YOUR PLAY</small><h3>PC GAMING</h3><span>Explore PC titles ↗</span></div></a><a href="#catalog" class="platform-card ps-card"><div class="platform-symbol">◉</div><div><small>PLAY WITHOUT LIMITS</small><h3>PLAYSTATION</h3><span>Explore console titles ↗</span></div></a></div></section>
-<section class="section news-section" id="news"><div class="section-head"><div><div class="eyebrow">THE LATEST INTEL</div><h2>INSIDE THE <span>GAME.</span></h2></div><span class="coming">NEWSROOM · COMING SOON</span></div><div class="news-panel"><div class="news-icon">✦</div><div><h3>Stay in the loop.</h3><p>Game announcements, release dates, updates and reviews — our newsroom is being prepared.</p></div><a href="#home" class="text-link">Back to top ↑</a></div></section>
-</main><footer><a class="brand" href="#home"><span class="brand-mark">N</span><span>NEX<span class="accent">ORA</span><small>GAMING BEYOND</small></span></a><p>Built for the love of games. <span>© 2026 NEXORA</span></p><div class="footer-links"><a href="#discover">Discover</a><a href="#platforms">Platforms</a><a href="#news">News</a></div></footer>
-<div class="search-overlay" id="searchOverlay"><div class="search-box"><button id="closeSearch" aria-label="Close">×</button><label for="searchInput">FIND YOUR NEXT GAME</label><input id="searchInput" placeholder="Search games..." autocomplete="off"><p id="searchMessage">Search the demo game collection.</p></div></div>
-<script src="script.js"></script></body></html>
+  <a class="skip-link" href="#catalogSection" data-i18n="skip_to_games">Skip to games</a>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <div class="announcement-bar" id="announcementBar" hidden>
+    <span class="announcement-dot" aria-hidden="true"></span>
+    <span id="announcementText"></span>
+  </div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" aria-label="NEXORA Home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-text">
+          <span class="brand-name">NEX<span class="accent">ORA</span></span>
+          <small data-i18n="brand_tagline">GAMING BEYOND</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Platforms and sections">
+        <button class="nav-tab active" type="button" data-platform-tab="all" data-i18n="nav_all">All</button>
+        <button class="nav-tab" type="button" data-platform-tab="pc">PC</button>
+        <button class="nav-tab" type="button" data-platform-tab="ps5">PS5</button>
+        <button class="nav-tab" type="button" data-platform-tab="ps4">PS4</button>
+        <button class="nav-tab" type="button" data-platform-tab="ps3">PS3</button>
+        <button class="nav-tab" type="button" data-platform-tab="ps2">PS2</button>
+        <button class="nav-tab nav-tab-saved" type="button" data-platform-tab="saved">
+          <span data-i18n="nav_saved">Saved</span>
+          <span class="pill-count" id="savedCountBadge">0</span>
+        </button>
+        <a class="nav-link" href="#news" data-i18n="nav_news">News</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="action-btn search-trigger" id="searchFocusBtn" type="button" aria-label="Search games (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <span class="kbd-hint">Ctrl+K</span>
+        </button>
+
+        <button class="action-btn lang-btn" id="langToggle" type="button" aria-label="Switch language">
+          <span id="langLabel">العربية</span>
+        </button>
+
+        <a class="action-btn admin-link" href="/admin.html" aria-label="Admin Dashboard" title="Admin">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+            <path d="M8 11V7a4 4 0 1 1 8 0v4"></path>
+          </svg>
+        </a>
+
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span data-i18n="hero_eyebrow">VERIFIED FREE GAMES · OFFICIAL LINKS</span>
+          </div>
+          <h1>
+            <span data-i18n="hero_title_1">PLAY</span>
+            <span class="outline" data-i18n="hero_title_2">BEYOND</span>
+            <span data-i18n="hero_title_3">LIMITS.</span>
+          </h1>
+          <p class="hero-text" data-i18n="hero_desc">
+            A fast, PSPKG-inspired directory of legally free PC, PS5, PS4, PS3, and PS2 games — official Free-to-Play stores, open-source releases, and verified homebrew ports.
+          </p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#catalogSection">
+              <span data-i18n="cta_browse">Browse catalog</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="btn btn-ghost" href="#platforms">
+              <span data-i18n="cta_platforms">All platforms</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-metrics" aria-label="Catalog overview">
+          <div class="metric-card">
+            <strong id="metricTotal">—</strong>
+            <small data-i18n="metric_titles">VERIFIED TITLES</small>
+          </div>
+          <div class="metric-card">
+            <strong>5</strong>
+            <small data-i18n="metric_platforms">PLATFORMS</small>
+          </div>
+          <div class="metric-card">
+            <strong>100%</strong>
+            <small data-i18n="metric_official">OFFICIAL LINKS</small>
+          </div>
+          <div class="metric-card">
+            <strong id="metricMode">LIVE</strong>
+            <small data-i18n="metric_source">DATA SOURCE</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section catalog-section" id="catalogSection" aria-labelledby="catalogHeading">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" data-i18n="catalog_eyebrow">CLEAN DIRECTORY · FAST FILTERING</div>
+          <h2 id="catalogHeading">
+            <span data-i18n="catalog_title_1">GAME</span>
+            <span class="outline" data-i18n="catalog_title_2">LIBRARY</span>
+          </h2>
+        </div>
+        <div class="view-switch" role="group" aria-label="View layout">
+          <button type="button" class="view-btn active" id="viewGridBtn" aria-pressed="true" title="Grid view">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+            </svg>
+            <span data-i18n="view_grid">Grid</span>
+          </button>
+          <button type="button" class="view-btn" id="viewListBtn" aria-pressed="false" title="List view">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path>
+            </svg>
+            <span data-i18n="view_list">List</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-field">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="80"
+            data-i18n-placeholder="search_placeholder"
+            placeholder="Search games, studios, PS5, PS2, open-source..."
+            aria-label="Search games"
+          >
+        </div>
+
+        <select id="genreFilter" aria-label="Filter by genre">
+          <option value="all" data-i18n="filter_all_genres">All genres</option>
+        </select>
+
+        <select id="licenseFilter" aria-label="Filter by license type">
+          <option value="all" data-i18n="filter_all_licenses">All license types</option>
+          <option value="free-to-play" data-i18n="lic_f2p">Free-to-Play</option>
+          <option value="open-source" data-i18n="lic_oss">Open Source</option>
+          <option value="freeware" data-i18n="lic_freeware">Freeware</option>
+          <option value="included-free" data-i18n="lic_included">Included Free</option>
+        </select>
+
+        <select id="sortSelect" aria-label="Sort games">
+          <option value="featured" data-i18n="sort_featured">Sort: Featured</option>
+          <option value="newest" data-i18n="sort_newest">Sort: Newest</option>
+          <option value="title" data-i18n="sort_title">Sort: A – Z</option>
+          <option value="platform" data-i18n="sort_platform">Sort: Platform</option>
+        </select>
+
+        <button class="btn btn-reset" id="resetFiltersBtn" type="button" data-i18n="btn_reset">Reset</button>
+      </div>
+
+      <div class="platform-chips" id="platformChips" role="tablist" aria-label="Quick platform filter">
+        <button class="chip active" type="button" data-platform-chip="all" data-i18n="nav_all">All</button>
+        <button class="chip" type="button" data-platform-chip="pc">PC</button>
+        <button class="chip" type="button" data-platform-chip="ps5">PS5</button>
+        <button class="chip" type="button" data-platform-chip="ps4">PS4</button>
+        <button class="chip" type="button" data-platform-chip="ps3">PS3</button>
+        <button class="chip" type="button" data-platform-chip="ps2">PS2</button>
+      </div>
+
+      <div class="results-bar">
+        <p id="resultsMeta" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="game-grid" id="gameContainer"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-icon" aria-hidden="true">⌕</div>
+        <h3 data-i18n="empty_title">No matching games found</h3>
+        <p data-i18n="empty_desc">Try clearing a filter or searching with a shorter keyword.</p>
+        <button class="btn btn-primary" id="emptyResetBtn" type="button" data-i18n="btn_reset">Reset</button>
+      </div>
+
+      <p class="legal-note" data-i18n="legal_note">
+        Legal notice: NEXORA indexes only legally free games (official Free-to-Play store pages, open-source software, and verified homebrew/freeware repositories). No pirated ROMs, PKGs, or cracked files are hosted or linked.
+      </p>
+    </section>
+
+    <section class="platform-section" id="platforms" aria-labelledby="platformsHeading">
+      <div class="platform-inner">
+        <div class="platform-copy">
+          <div class="eyebrow" data-i18n="platforms_eyebrow">ONE DESTINATION. FIVE PLATFORMS.</div>
+          <h2 id="platformsHeading">
+            <span data-i18n="platforms_title_1">SELECT YOUR</span>
+            <span class="outline" data-i18n="platforms_title_2">PLATFORM</span>
+          </h2>
+          <p data-i18n="platforms_desc">
+            Jump straight into verified PC, PS5, PS4, PS3, or PS2 libraries with clean categorization and instant links.
+          </p>
+        </div>
+
+        <div class="platform-grid" id="platformCards"></div>
+      </div>
+    </section>
+
+    <section class="section news-section" id="news" aria-labelledby="newsHeading">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" data-i18n="news_eyebrow">UPDATES &amp; RELEASES</div>
+          <h2 id="newsHeading">
+            <span data-i18n="news_title_1">LATEST</span>
+            <span class="outline" data-i18n="news_title_2">INTEL</span>
+          </h2>
+        </div>
+        <span class="status-pill" data-i18n="news_badge">VERIFIED FEED</span>
+      </div>
+      <div class="news-grid" id="newsContainer"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-text">
+          <span class="brand-name">NEX<span class="accent">ORA</span></span>
+          <small data-i18n="brand_tagline">GAMING BEYOND</small>
+        </span>
+      </a>
+      <p class="footer-copy">
+        <span data-i18n="footer_copy">Built for legal free gaming across PC &amp; PlayStation.</span>
+        <span>© 2026 NEXORA</span>
+      </p>
+      <div class="footer-links">
+        <a href="#catalogSection" data-i18n="nav_catalog">Catalog</a>
+        <a href="#platforms" data-i18n="cta_platforms">All platforms</a>
+        <a href="#news" data-i18n="nav_news">News</a>
+        <a href="/admin.html" data-i18n="nav_admin">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="game-modal" id="gameModal" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close details">×</button>
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-body">
+        <div class="modal-badges" id="modalBadges"></div>
+        <h3 id="modalTitle"></h3>
+        <p class="modal-studio" id="modalStudio"></p>
+        <p class="modal-desc" id="modalDesc"></p>
+        <dl class="modal-meta" id="modalMeta"></dl>
+        <div class="modal-actions">
+          <a class="btn btn-primary" id="modalOfficialLink" href="#" target="_blank" rel="noopener noreferrer">
+            <span id="modalOfficialLabel"></span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <button class="btn btn-ghost" id="modalSaveBtn" type="button"></button>
+          <button class="btn btn-ghost" id="modalCopyBtn" type="button" data-i18n="btn_copy_link">Copy link</button>
+        </div>
+        <p class="modal-verify-note" id="modalVerifyNote"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="/assets/app.js"></script>
+</body>
+</html>
